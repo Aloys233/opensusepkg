@@ -1,0 +1,16 @@
+# Upstream ships its own layout under /opt with RPATH $ORIGIN and a setuid sandbox.
+addFilter("filelist-forbidden-opt")
+addFilter("dir-or-file-outside-snapshot")
+addFilter("binary-or-shlib-defines-rpath")
+addFilter("permissions-file-setuid-bit")
+addFilter("missing-call-to-setgroups-before-setuid")
+addFilter("explicit-lib-dependency")
+addFilter("env-script-interpreter")
+addFilter("non-executable-script")
+addFilter("unstripped-binary-or-object")
+addFilter("invalid-license")
+addFilter("no-%check-section")
+addFilter("binary-or-shlib-calls-gethostbyname")
+# rpmlint 2.10 reports this when the build-env desktop-file-validate only warns;
+# the shipped file validates cleanly.
+addFilter("invalid-desktopfile")

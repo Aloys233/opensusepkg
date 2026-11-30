@@ -1,0 +1,66 @@
+name: Sync to OBS
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "packages/**"
+  workflow_call:
+    inputs:
+      package:
+        description: "Specific package to sync (empty syncs all)"
+        required: false
+        default: ""
+        type: string
+      comment:
+        description: "OBS commit message"
+        required: false
+        default: ""
+        type: string
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "Specific package to sync (empty syncs all)"
+        required: false
+        default: ""
+        type: string
+      comment:
+        description: "OBS commit message"
+        required: false
+        default: "Manual sync from GitHub"
+        type: string
+
+concurrency:
+  group: sync-obs
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync package files to OBS
+        env:
+          OBS_USER: ${{ secrets.OBS_USER }}
+          OBS_PASSWORD: ${{ secrets.OBS_PASSWORD }}
+          OBS_PROJECT: home:Aloys23
+          INPUT_PACKAGE: ${{ inputs.package }}
+          INPUT_COMMENT: ${{ inputs.comment }}
+        run: |
+          COMMENT="${INPUT_COMMENT}"
+          if [ -z "${COMMENT}" ]; then
+            COMMENT="$(git log -1 --pretty=%s)"
+          fi
+          if [ -n "${INPUT_PACKAGE}" ]; then
+            python3 scripts/sync_obs.py --package "${INPUT_PACKAGE}" --comment "${COMMENT}"
+          else
+            python3 scripts/sync_obs.py --comment "${COMMENT}"
+          fi

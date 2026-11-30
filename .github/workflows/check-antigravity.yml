@@ -1,0 +1,53 @@
+name: Check Antigravity Update
+
+on:
+  schedule:
+    # Every 6 hours (offset at :17 to avoid top-of-hour runner congestion)
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: check-antigravity
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      updated: ${{ steps.update.outputs.updated }}
+      version: ${{ steps.update.outputs.version }}
+      build_id: ${{ steps.update.outputs.build_id }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check upstream release and update files
+        id: update
+        run: python3 scripts/update_antigravity.py
+
+      - name: Commit and push updated package files
+        if: steps.update.outputs.updated == 'true'
+        run: |
+          git config user.name "aloys"
+          git config user.email "aloys23@proton.me"
+          git add packages/antigravity/antigravity.spec packages/antigravity/antigravity.changes
+          git commit -m "antigravity: update to v${{ steps.update.outputs.version }}"
+          git push
+
+  sync-obs:
+    needs: check
+    if: needs.check.outputs.updated == 'true'
+    uses: ./.github/workflows/sync-obs.yml
+    with:
+      package: antigravity
+      comment: "Update to v${{ needs.check.outputs.version }}"
+    secrets: inherit
