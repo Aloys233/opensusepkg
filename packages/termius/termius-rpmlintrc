@@ -1,0 +1,16 @@
+# Upstream ships its own Electron layout under /opt/Termius with RPATH $ORIGIN,
+# bundled native Node addons, and a setuid chrome-sandbox helper.
+addFilter("filelist-forbidden-opt")
+addFilter("dir-or-file-outside-snapshot")
+addFilter("binary-or-shlib-defines-rpath")
+addFilter("permissions-file-setuid-bit")
+addFilter("missing-call-to-setgroups-before-setuid")
+addFilter("explicit-lib-dependency")
+addFilter("env-script-interpreter")
+addFilter("non-executable-script")
+addFilter("unstripped-binary-or-object")
+addFilter("invalid-license")
+addFilter("no-%check-section")
+addFilter("binary-or-shlib-calls-gethostbyname")
+addFilter("invalid-desktopfile")
+addFilter("zero-length")

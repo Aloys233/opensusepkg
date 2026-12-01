@@ -1,0 +1,52 @@
+name: Check Termius Update
+
+on:
+  schedule:
+    # Every 6 hours (offset at :37 to avoid top-of-hour runner congestion)
+    - cron: "37 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: check-termius
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      updated: ${{ steps.update.outputs.updated }}
+      version: ${{ steps.update.outputs.version }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check upstream release and update files
+        id: update
+        run: python3 scripts/update_termius.py
+
+      - name: Commit and push updated package files
+        if: steps.update.outputs.updated == 'true'
+        run: |
+          git config user.name "aloys"
+          git config user.email "aloys23@proton.me"
+          git add packages/termius/termius.spec packages/termius/termius.changes
+          git commit -m "termius: update to v${{ steps.update.outputs.version }}"
+          git push
+
+  sync-obs:
+    needs: check
+    if: needs.check.outputs.updated == 'true'
+    uses: ./.github/workflows/sync-obs.yml
+    with:
+      package: termius
+      comment: "Update to v${{ needs.check.outputs.version }}"
+    secrets: inherit

@@ -1,0 +1,7 @@
+-------------------------------------------------------------------
+Tue Dec  1 09:16:00 UTC 2026 - aloys <aloys23@proton.me>
+
+- Initial package for Termius v10.4.1 (repackaged from official
+  upstream APT .deb archive):
+  * Fix for CVE-2024-57061.
+  * Other stability and performance improvements.
