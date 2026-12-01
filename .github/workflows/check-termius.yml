@@ -19,6 +19,7 @@ jobs:
     outputs:
       updated: ${{ steps.update.outputs.updated }}
       version: ${{ steps.update.outputs.version }}
+      commit_sha: ${{ steps.commit.outputs.commit_sha }}
 
     steps:
       - name: Checkout repository
@@ -34,6 +35,7 @@ jobs:
         run: python3 scripts/update_termius.py
 
       - name: Commit and push updated package files
+        id: commit
         if: steps.update.outputs.updated == 'true'
         run: |
           git config user.name "aloys"
@@ -41,6 +43,7 @@ jobs:
           git add packages/termius/termius.spec packages/termius/termius.changes
           git commit -m "termius: update to v${{ steps.update.outputs.version }}"
           git push
+          echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   sync-obs:
     needs: check
@@ -49,4 +52,5 @@ jobs:
     with:
       package: termius
       comment: "Update to v${{ needs.check.outputs.version }}"
+      ref: ${{ needs.check.outputs.commit_sha }}
     secrets: inherit

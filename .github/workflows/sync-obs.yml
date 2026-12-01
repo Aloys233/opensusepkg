@@ -18,6 +18,11 @@ on:
         required: false
         default: ""
         type: string
+      ref:
+        description: "Git ref or SHA to checkout (defaults to triggering ref/SHA)"
+        required: false
+        default: ""
+        type: string
   workflow_dispatch:
     inputs:
       package:
@@ -30,6 +35,11 @@ on:
         required: false
         default: "Manual sync from GitHub"
         type: string
+      ref:
+        description: "Git ref or SHA to checkout (defaults to current branch)"
+        required: false
+        default: ""
+        type: string
 
 concurrency:
   group: sync-obs
@@ -41,6 +51,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
