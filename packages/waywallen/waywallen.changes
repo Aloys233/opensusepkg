@@ -1,0 +1,10 @@
+-------------------------------------------------------------------
+Wed Dec  2 18:05:00 UTC 2026 - aloys <aloys23@proton.me>
+
+- Initial package for waywallen v0.6.3 (repackaged from official
+  upstream AppImage):
+  * Fixed:
+    - Fix the wallpaper page failing to load on Qt 6.11, including
+      Flatpak.
+    - Fix corrupted wallpapers on Vulkan in the AppImage's bundled
+      layer-shell and X11 clients.

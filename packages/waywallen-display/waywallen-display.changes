@@ -1,0 +1,12 @@
+-------------------------------------------------------------------
+Wed Dec  2 18:10:00 UTC 2026 - aloys <aloys23@proton.me>
+
+- Initial package for waywallen-display v0.4.9 (repackaged from
+  official upstream prebuilt release artifacts for KDE Plasma 6,
+  GNOME Shell, Wayland layer-shell, and X11):
+  * Fixed:
+    - Prevent GNOME renderer windows from entering direct scanout and
+      skip conflicting map and minimize animations. #107 by
+      @nick-yaruta
+    - Defer GNOME renderer window state updates to fix panels
+      disappearing after login or screen unlock. #108

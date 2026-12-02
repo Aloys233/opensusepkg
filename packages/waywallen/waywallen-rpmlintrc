@@ -1,0 +1,15 @@
+# Upstream ships a self-contained AppImage payload under /opt/waywallen with
+# bundled Qt6/FFmpeg/ICU/OpenSSL libraries and $ORIGIN RPATH/RUNPATH.
+addFilter("filelist-forbidden-opt")
+addFilter("dir-or-file-outside-snapshot")
+addFilter("binary-or-shlib-defines-rpath")
+addFilter("explicit-lib-dependency")
+addFilter("env-script-interpreter")
+addFilter("non-executable-script")
+addFilter("unstripped-binary-or-object")
+addFilter("no-%check-section")
+addFilter("binary-or-shlib-calls-gethostbyname")
+addFilter("invalid-desktopfile")
+addFilter("zero-length")
+addFilter("shared-lib-without-dependency-information")
+addFilter("devel-file-in-non-devel-package")

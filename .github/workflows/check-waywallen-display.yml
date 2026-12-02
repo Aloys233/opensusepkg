@@ -1,0 +1,58 @@
+name: Check Waywallen Display Update
+
+on:
+  schedule:
+    # Every 6 hours (offset at :07 to avoid top-of-hour runner congestion)
+    - cron: "7 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: check-waywallen-display
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      updated: ${{ steps.update.outputs.updated }}
+      version: ${{ steps.update.outputs.version }}
+      commit_sha: ${{ steps.commit.outputs.commit_sha }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check upstream release and update files
+        id: update
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update_waywallen_display.py
+
+      - name: Commit and push updated package files
+        id: commit
+        if: steps.update.outputs.updated == 'true'
+        run: |
+          git config user.name "aloys"
+          git config user.email "aloys23@proton.me"
+          git add packages/waywallen-display/waywallen-display.spec packages/waywallen-display/waywallen-display.changes
+          git commit -m "waywallen-display: update to v${{ steps.update.outputs.version }}"
+          git push
+          echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  sync-obs:
+    needs: check
+    if: needs.check.outputs.updated == 'true'
+    uses: ./.github/workflows/sync-obs.yml
+    with:
+      package: waywallen-display
+      comment: "Update to v${{ needs.check.outputs.version }}"
+      ref: ${{ needs.check.outputs.commit_sha }}
+    secrets: inherit
