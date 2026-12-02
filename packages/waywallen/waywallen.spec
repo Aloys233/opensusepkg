@@ -64,7 +64,6 @@ Requires:       libxkbcommon-x11.so.0()(64bit)
 Requires:       libxkbcommon.so.0()(64bit)
 Requires:       libz.so.1()(64bit)
 # Desktop integration helpers
-Requires:       hicolor-icon-theme
 Requires:       xdg-utils
 
 %description

@@ -1,12 +1,10 @@
 # Upstream ships prebuilt Plasma 6 kpackage / GNOME Shell extension bundles
 # whose embedded shared libraries live inside their respective /usr/share
-# plugin directories.
+# plugin directories and are linked with GNU hash only.
 addFilter("arch-dependent-file-in-usr-share")
 addFilter("unstripped-binary-or-object")
 addFilter("no-%check-section")
-addFilter("binary-or-shlib-defines-rpath")
-addFilter("shared-lib-without-dependency-information")
-addFilter("shlib-policy-name-error")
-addFilter("explicit-lib-dependency")
 addFilter("non-executable-script")
-addFilter("zero-length")
+addFilter("missing-hash-section")
+addFilter("library-without-ldconfig-postin")
+addFilter("library-without-ldconfig-postun")
