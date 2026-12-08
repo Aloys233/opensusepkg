@@ -1,4 +1,157 @@
 -------------------------------------------------------------------
+Tue Dec  8 18:16:41 UTC 2026 - aloys <aloys23@proton.me>
+
+- Update to v2.39.0:
+  * Improvements:
+    - Enabled conversation forking for local desktop conversations. Open
+      Fork Conversation on any completed turn, or select Fork from the
+      conversation header or left sidebar menu, to choose Fork in
+      Current Folder or Fork in New Git Worktree (for Git repositories),
+      with a Forked from banner to return to or compare side by side
+      with the original conversation.
+    - Enabled personal Gemini API keys in Settings under Models > API
+      Keys on personal Google Accounts, letting you route local
+      conversations and commit message generation directly through the
+      Gemini Developer API after relaunching the app.
+    - Consolidated the Default and Request Review permission presets
+      into a single default Request Review preset alongside Auto and
+      Turbo, running commands inside the terminal sandbox when available
+      and asking before sensitive operations (or before every command
+      when the sandbox is unavailable).
+    - Enabled the redesigned left sidebar with status-based conversation
+      grouping by default, a Pinned section for pinned workspaces and
+      conversations, and a unified Customize Sidebar menu for filtering,
+      sorting (including Manual Order), and display options.
+    - Enabled Settings Search across the Settings sidebar, Unified
+      Search, and a dedicated Settings category in the command palette
+      (opened directly with Option+Cmd+, on macOS or Ctrl+Alt+, on
+      Windows and Linux), letting you search settings by label,
+      description, option, or keyword and jump straight to the matching
+      row.
+    - Enabled Agent Plugins 1.1.0 support in the desktop app, including
+      portable hooks.json hooks and 1.1.0 MCP server definitions.
+    - Added the /feedback slash command to the message box slash menu so
+      you can open the feedback dialog directly without sending a
+      message to the agent.
+    - Enabled Move to Project in the conversation menu and sidebar
+      drag-and-drop for remote conversations so you can move them across
+      cloud projects, create a new project, or return them to
+      standalone.
+    - Enabled live browser preview, an interactive terminal, the Swarm
+      panel for remote swarms, and local skill upload for remote
+      conversations in the desktop app.
+    - Enabled commenting on selected text inside full-page HTML
+      artifacts and using Add to Chat on text selections in HTML
+      artifacts and virtual file tabs.
+    - Expanded the built-in browser, built-in browser agent, and browser
+      element picker to eligible Google Workspace business plans, and
+      enabled MCP Apps across all Gemini Enterprise and Pay As You Go
+      plans subject to organization MCP controls.
+    - Enabled pinned trusted CLI binaries and granular action
+      permissions for the official Google Workspace Marketplace plugins
+      (Gmail, Google Calendar, Google Drive, Google Docs, Google Sheets,
+      and Google Slides) on personal accounts, reducing prompts for
+      read-only actions while separating draft, send, write, and delete
+      approvals.
+    - Added Save Image to the built-in browser context menu so you can
+      right-click an image and select Save Image to save it directly to
+      your configured download folder.
+    - Updated integrated terminal tabs and pane headers to display live
+      titles set by running programs instead of staying on the
+      executable name.
+    - Moved plugin entries in the redesigned sidebar into a collapsible
+      Plugins section instead of taking up space in the fixed top
+      navigation header.
+    - Updated local automations so clicking Run now immediately displays
+      a Starting status with a spinner in the Last run column and runs
+      list until the new run is recorded.
+    - Added support for exporting OpenTelemetry traces and logs to your
+      own collector when enabled using environment variables, giving
+      organizations visibility into token usage, latency, and errors.
+    - Updated the MCP Store to respect enterprise admin allowlists by
+      hiding unapproved public servers, applying admin overrides, and
+      listing custom organization MCP servers.
+    - Enabled Auto mode by default on fresh Antigravity installations in
+      enterprise organizations whose admin policy allows Auto or Turbo
+      permissions.
+    - Updated Google Workspace license cards during onboarding and in
+      Settings under Account to be titled with your tier name followed
+      by your organization's name.
+    - Added a Learn more link to prepaid credit exhaustion and disabled
+      overage billing banners, and added a Get more access button for
+      Google Workspace users.
+    - Updated Gemini API key error handling so Antigravity displays API
+      error messages directly instead of showing generic errors or
+      account upgrade and sign-in prompts.
+    - Added the PolicyMate partner plugin to the Marketplace, and
+      updated the InVideo plugin to run as a hosted MCP server with no
+      local installation required.
+  * Fixes:
+    - Fixed an issue where Windows used the macOS-style app icon instead
+      of a Windows icon sized for each display scale, and kept the
+      system tray icon visible when Run in background was turned off.
+    - Fixed an issue where sign-in and backend requests on Windows and
+      macOS ignored OS system proxy settings and timed out unless proxy
+      environment variables were set.
+    - Fixed an issue where the access-restricted error screen could trap
+      you in a reload loop by adding a Sign Out button and making Reload
+      refresh the full app.
+    - Fixed an issue where hitting your rolling 5-hour usage limit
+      displayed a subscription upgrade prompt instead of 5-hour limit
+      reset messaging.
+    - Fixed an issue where switching between Settings screens preserved
+      the previous scroll position instead of starting at the top of the
+      selected screen.
+    - Fixed an issue where pressing Left or Right Arrow after selecting
+      across a mention chip in the message box snapped the cursor beside
+      the chip instead of the edge of the selection.
+    - Fixed an issue where selecting Undo on a message that was still
+      being sent could trigger a failed revert instead of staying
+      disabled until the message was confirmed.
+    - Fixed an issue where side-question quotes inserted while a side
+      panel overlay or maximized side panel was open could be lost when
+      closing or unmaximizing the panel.
+    - Fixed an issue where in-progress task checkboxes inside spaced
+      Markdown lists rendered as plain text instead of checkboxes.
+    - Fixed an issue where embedded HTML widgets and HTML artifact
+      previews fell back to system fonts instead of matching your chosen
+      Appearance typeface.
+    - Fixed an issue where copying a skill file path in Settings on
+      Windows dropped the drive letter.
+    - Fixed an issue where canceling dictation before the microphone
+      permission prompt was answered, or sending a message while the
+      microphone was still starting, could leave the microphone active,
+      and where pressing Ctrl+M outside the message box could start
+      recording.
+    - Fixed an issue where signing out or switching accounts during an
+      active Live Voice call could leave the microphone and voice
+      session running in the background.
+    - Fixed an issue where Live Voice calls could stall when switching
+      Bluetooth microphones, start without speaker audio, or cut
+      transcripts mid-word on interruption.
+    - Fixed an issue where a failing user or project pre-tool hook
+      aborted matching tool calls instead of logging the error and
+      allowing the tool to run.
+    - Fixed an issue where running out of disk space could abort the app
+      while writing logs or leave corrupted partial entries in saved
+      conversation transcripts.
+    - Fixed an issue where a single empty or corrupted file in local
+      conversation storage could prevent other items in that directory
+      from loading.
+    - Fixed an issue where retrying a failed conversation start could
+      permanently hide the conversation from the sidebar and search
+      until you restarted Antigravity.
+    - Fixed an issue where holding Cmd or Ctrl in the sidebar rendered
+      the 1-9 quick-switch badges shifted to the left of each row's
+      status column.
+    - Fixed an issue where the Auto Pin info tooltip in the Customize
+      Sidebar menu floated away from its icon instead of anchoring
+      directly above it.
+    - Fixed an issue where the redesigned title bar could overlap native
+      window controls on RTL Windows locales and Linux desktops with
+      left-aligned window buttons.
+
+-------------------------------------------------------------------
 Fri Dec  4 09:39:06 UTC 2026 - aloys <aloys23@proton.me>
 
 - Update to v2.38.0:
