@@ -1,4 +1,110 @@
 -------------------------------------------------------------------
+Sat Dec 12 05:50:39 UTC 2026 - aloys <aloys23@proton.me>
+
+- Update to v2.40.0:
+  * Improvements:
+    - Added a mute toggle button in the built-in browser tab strip and a
+      right-click Mute Tab option to mute or unmute audio.
+    - Added a floating scroll to top button in long conversations once
+      you scroll up, letting you jump straight back to the opening
+      prompt.
+    - Updated plugin entries in the sidebar to appear inline under the
+      Plugins item with a hover collapse toggle beside its options menu.
+    - Capped the height of large square and portrait images embedded in
+      chat responses so they fit cleanly inside the conversation view.
+    - Improved diff tab loading so heavily rewritten files open
+      significantly faster.
+    - Updated Marketplace plugin upgrades to keep installed plugins
+      enabled automatically when their hooks, MCP variables, and sidecar
+      permissions have not changed, and only pause for review when new
+      permissions are declared.
+    - Enforced enterprise organization policies and MDM settings that
+      disable browser access so they immediately disable the built-in
+      browser and browser agent.
+    - Enforced organization admin policies for Remote Control, remote
+      agents, remote permission presets, and allowed models in
+      Antigravity.
+    - Added automatic remote SSH server upgrades so connecting to a host
+      running an older server version upgrades it to match your desktop
+      app version.
+    - Added seven new partner plugins to the Marketplace: Whenever,
+      Smarter Drafter, Ideals, Res Ipsa, Vasara, DirectCase Legal
+      Search, and an AppSec plugin from Palo Alto Networks.
+  * Fixes:
+    - Fixed an issue where project paths on Windows using two-slash
+      file:// drive URIs were treated as network shares, causing command
+      execution to fail with a missing directory error.
+    - Fixed an issue where starting voice dictation on macOS could
+      freeze the app for up to 10 seconds while checking audio output
+      devices.
+    - Fixed an issue where dictated text flipped between dimmed and
+      normal text during pauses while the microphone was still open
+      instead of staying dimmed until dictation ended.
+    - Fixed an issue where opening a command palette while a dialog such
+      as Settings was open placed the palette behind the dialog where it
+      could not be seen.
+    - Fixed an issue where scrolling down with a mouse wheel over the
+      side panel tab strip or file path breadcrumbs scrolled in the
+      opposite direction of Shift+scroll.
+    - Fixed an issue where resizing the window or collapsing content
+      could stop conversations from auto-scrolling to the bottom as new
+      output streamed in.
+    - Fixed an issue where long autonomous or swarm sessions and very
+      large tool outputs could accumulate in memory in the conversation
+      view.
+    - Fixed an issue where diff comment snippets in the Comments dialog
+      displayed line numbers off by one.
+    - Fixed an issue where newly created or deleted local automations
+      did not update in the Automations list for several seconds,
+      causing immediate Run now or Delete actions to fail.
+    - Fixed an issue where scheduled automations with invalid schedule
+      flags or timezone prefixes could panic, silently default to UTC,
+      or try to run the schedule expression as a command when choosing
+      Run now.
+    - Fixed an issue where switching accounts could retain the email or
+      other metadata from a previous account.
+    - Fixed an issue where a Gemini API key loaded at startup could
+      still be used for requests after switching off a personal plan
+      until Antigravity was relaunched.
+    - Fixed an issue where a failed account disconnect on a plugin
+      detail page could silently close the page and authentication
+      errors stayed hidden on the Overview tab.
+    - Fixed an issue where transient network or rate-limit errors could
+      trigger unnecessary MCP OAuth token refreshes and concurrent
+      refreshes could invalidate each other's tokens.
+    - Fixed an issue where an agent's final reply could fold into the
+      collapsed Worked for section when a hook notice appeared before a
+      trailing MCP App or queued wakeup.
+    - Fixed an issue where inline MCP Apps repeatedly re-fetched their
+      resources on remount during streaming or when toggling collapsible
+      sections.
+    - Fixed an issue where the bottom Working indicator could flicker or
+      appear prematurely when parallel tool calls finished out of order
+      while an earlier tool was still running or awaiting approval.
+    - Fixed an issue where screen readers did not announce pending
+      follow-up messages or provide contextual cancel labels when
+      messages were queued mid-run, and where auxiliary prompt inputs
+      shared the same generic accessible label.
+    - Fixed an issue where # comment lines inside fenced code blocks in
+      custom Markdown agents were mistakenly treated as top-level
+      section headings.
+    - Fixed an issue where resuming or waking a conversation whose
+      previous model was no longer available failed with an
+      unknown-model error instead of falling back to an available
+      default model.
+    - Fixed an issue where running out of disk space could block cleanup
+      terminal commands from running and silently drop background task
+      or subagent wakeups.
+    - Fixed an issue where an unexpected error in a single background
+      request could crash the desktop background service and disconnect
+      all open streams.
+    - Fixed an issue where opening antigravity:// deep links inside the
+      built-in browser did not route in-app or focus the originating
+      window.
+    - Fixed an issue where local Antigravity windows could fail with a
+      certificate error after the browser network service restarted.
+
+-------------------------------------------------------------------
 Tue Dec  8 18:16:41 UTC 2026 - aloys <aloys23@proton.me>
 
 - Update to v2.39.0:
