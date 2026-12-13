@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=An Anime Game Launcher
+GenericName=Game Launcher
+Comment=Launcher for a specific anime game with telemetry disabled
+Exec=anime-game-launcher %U
+Icon=anime-game-launcher
+Terminal=false
+Categories=Game;
+Keywords=aagl;anime;game;launcher;
+StartupNotify=true

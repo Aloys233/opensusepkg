@@ -1,0 +1,10 @@
+-------------------------------------------------------------------
+Sun Dec 13 00:00:00 UTC 2026 - aloys <aloys23@proton.me>
+
+- Initial package for an-anime-game-launcher v3.19.8:
+  * Added NTSync as a wine sync method (cosmetic/no-op, NTSync is
+    used automatically on supported wine versions).
+  * Added command-line arguments help text.
+  * Fixed %temp% and %game% command keywords being mixed up.
+  * Improved readability of progress bar text.
+  * Updated french locale.

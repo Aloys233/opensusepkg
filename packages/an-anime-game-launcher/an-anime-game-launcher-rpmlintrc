@@ -1,0 +1,3 @@
+# Rust project built from source; tests need a running graphical session and
+# are intentionally not executed in the build service.
+addFilter("no-%check-section")
