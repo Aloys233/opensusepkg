@@ -26,7 +26,7 @@
 %global __provides_exclude_from ^%{_datadir}/(plasma/wallpapers|gnome-shell/extensions)/
 
 Name:           waywallen-display
-Version:        0.4.9
+Version:        0.4.10
 Release:        0
 Summary:        Desktop shell display backends for Waywallen
 License:        MIT

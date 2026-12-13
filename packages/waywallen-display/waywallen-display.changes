@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sun Dec 13 21:22:06 UTC 2026 - aloys <aloys23@proton.me>
+
+- Update to v0.4.10:
+  * Added:
+    - Apply the maximized-window pause rule when several windows cover a
+      GNOME monitor's work area. Add an option to apply the fullscreen
+      rule in the overview and app grid. #114 by @guilhermemcr1
+  * Changed:
+    - Stop polling the pointer in GNOME Shell when the mouse is idle.
+      #115 by @guilhermemcr1
+  * Fixed:
+    - Keep the GNOME desktop background visible during login, unlock and
+      logout, and show the system wallpaper when no renderer is
+      available. #110 by @guilhermemcr1
+    - Send input to renderers asynchronously to prevent an unresponsive
+      renderer from freezing GNOME Shell. #113 by @guilhermemcr1
+    - Forward clicks on empty areas of the X11 desktop to the wallpaper
+      while keeping icon clicks with the file manager. #109 by
+      @wehrwolfmann
+    - Show the X11 wallpaper window only when the first frame is ready
+      and hide it when playback ends to avoid a black desktop. #116 by
+      @wehrwolfmann
+
+-------------------------------------------------------------------
 Wed Dec  2 18:10:00 UTC 2026 - aloys <aloys23@proton.me>
 
 - Initial package for waywallen-display v0.4.9 (repackaged from
