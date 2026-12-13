@@ -1,7 +1,8 @@
 -------------------------------------------------------------------
 Sun Dec 13 00:00:00 UTC 2026 - aloys <aloys23@proton.me>
 
-- Initial package for an-anime-game-launcher v3.19.8:
+- Initial package for an-anime-game-launcher v3.19.8 (repackaged from the
+  official upstream release binary):
   * Added NTSync as a wine sync method (cosmetic/no-op, NTSync is
     used automatically on supported wine versions).
   * Added command-line arguments help text.

@@ -16,7 +16,7 @@ import urllib.request
 
 GITHUB_REPO = "an-anime-team/an-anime-game-launcher"
 RELEASES_API_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases?per_page=20"
-ARCHIVE_URL_TMPL = f"https://github.com/{GITHUB_REPO}/archive/refs/tags/{{version}}.tar.gz"
+BINARY_URL_TMPL = f"https://github.com/{GITHUB_REPO}/releases/download/{{version}}/anime-game-launcher"
 MAINTAINER = "aloys <aloys23@proton.me>"
 USER_AGENT = "opensusepkg-aagl-updater/1.0"
 
@@ -258,16 +258,16 @@ def main() -> int:
         write_github_output({"updated": "false", "version": cur_version})
         return 0
 
-    archive_url = ARCHIVE_URL_TMPL.format(version=new_version)
-    if not url_exists(archive_url):
+    binary_url = BINARY_URL_TMPL.format(version=new_version)
+    if not url_exists(binary_url):
         print(
-            f"Skipping v{new_version}: source archive {archive_url} is not reachable yet.",
+            f"Skipping v{new_version}: release binary {binary_url} is not reachable yet.",
             file=sys.stderr,
         )
         write_github_output({"updated": "false", "version": cur_version})
         return 0
 
-    print(f"Found new release: v{cur_version} -> v{new_version} ({archive_url})")
+    print(f"Found new release: v{cur_version} -> v{new_version} ({binary_url})")
 
     # Source0 references %{version}, so bumping Version updates the tarball URL.
     new_spec_text, n_ver = re.subn(

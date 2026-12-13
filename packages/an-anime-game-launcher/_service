@@ -1,8 +1,3 @@
 <services>
 	<service name="download_files"/>
-	<service name="cargo_vendor">
-		<param name="src">*.tar.gz</param>
-		<param name="compression">zst</param>
-		<param name="update">false</param>
-	</service>
 </services>

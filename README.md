@@ -10,7 +10,7 @@ Automated openSUSE Build Service (OBS) packaging repository for `home:Aloys23`.
 
 ### `an-anime-game-launcher`
 - OBS project: [`home:Aloys23/an-anime-game-launcher`](https://build.opensuse.org/package/show/home:Aloys23/an-anime-game-launcher)
-- Upstream source: official GitHub Releases (`https://github.com/an-anime-team/an-anime-game-launcher`), built from source with vendored Cargo dependencies
+- Upstream source: official GitHub Releases (`https://github.com/an-anime-team/an-anime-game-launcher`), repackaged from the prebuilt upstream `anime-game-launcher` binary
 - Targets (`x86_64`): `openSUSE_Tumbleweed`, `openSUSE_Slowroll`, `Leap 16.0`, `Leap 16.1`
 
 ### `termius`
@@ -40,7 +40,7 @@ For Slowroll / Leap 16.0 / Leap 16.1, replace `openSUSE_Tumbleweed` with `openSU
 
 ## Automation
 
-- **`.github/workflows/check-an-anime-game-launcher.yml`**: Runs every 6 hours (and via manual dispatch) to check upstream An Anime Game Launcher GitHub releases (`https://api.github.com/repos/an-anime-team/an-anime-game-launcher/releases`), verify the tagged source archive exists, format release notes into `an-anime-game-launcher.changes`, commit updated `an-anime-game-launcher.spec` / `an-anime-game-launcher.changes`, and trigger `sync-obs.yml` (OBS re-runs `cargo_vendor` to rebuild the vendored dependency tarball).
+- **`.github/workflows/check-an-anime-game-launcher.yml`**: Runs every 6 hours (and via manual dispatch) to check upstream An Anime Game Launcher GitHub releases (`https://api.github.com/repos/an-anime-team/an-anime-game-launcher/releases`), verify the prebuilt release binary exists, format release notes into `an-anime-game-launcher.changes`, commit updated `an-anime-game-launcher.spec` / `an-anime-game-launcher.changes`, and trigger `sync-obs.yml`.
 - **`.github/workflows/check-antigravity.yml`**: Runs every 6 hours (and via manual dispatch) to check upstream Antigravity releases, verify the `linux-x64` tarball exists, scrape release notes from the official changelog, commit updated `antigravity.spec` / `antigravity.changes`, and trigger `sync-obs.yml`.
 - **`.github/workflows/check-termius.yml`**: Runs every 6 hours (and via manual dispatch) to check the official Termius APT index (`https://deb.termius.com/dists/squeeze/main/binary-amd64/Packages`), verify the versioned `.deb` archive exists, scrape release notes from `https://docs.termius.com/changelog`, commit updated `termius.spec` / `termius.changes`, and trigger `sync-obs.yml`.
 - **`.github/workflows/check-waywallen.yml`**: Runs every 6 hours (and via manual dispatch) to check upstream Waywallen GitHub releases (`https://api.github.com/repos/waywallen/waywallen/releases`), verify the `x86_64` AppImage asset exists, format release notes into `waywallen.changes`, commit updated `waywallen.spec` / `waywallen.changes`, and trigger `sync-obs.yml`.

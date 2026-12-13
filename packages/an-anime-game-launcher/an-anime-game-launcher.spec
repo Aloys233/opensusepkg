@@ -17,6 +17,10 @@
 
 # Upstream GitHub releases: https://github.com/an-anime-team/an-anime-game-launcher/releases
 
+# Prebuilt upstream binary: never strip or generate debuginfo from it.
+%global debug_package %{nil}
+%global __strip /bin/true
+
 Name:           an-anime-game-launcher
 Version:        3.19.8
 Release:        0
@@ -24,29 +28,12 @@ Summary:        Anime game launcher with telemetry disabled and auto-patching
 License:        GPL-3.0-only
 Group:          Amusements/Games/Other
 URL:            https://github.com/an-anime-team/an-anime-game-launcher
-Source0:        https://github.com/an-anime-team/an-anime-game-launcher/archive/refs/tags/%{version}.tar.gz
-Source1:        vendor.tar.zst
+Source0:        https://github.com/an-anime-team/an-anime-game-launcher/releases/download/%{version}/anime-game-launcher
+Source1:        icon.png
 Source2:        %{name}.desktop
-Source3:        icon.png
+Source3:        LICENSE
 
-BuildRequires:  cargo
-BuildRequires:  cargo-packaging
-BuildRequires:  cmake
-BuildRequires:  desktop-file-utils
-BuildRequires:  gcc
-BuildRequires:  gcc-c++
-BuildRequires:  git
-BuildRequires:  glib2-devel
-BuildRequires:  gtk4-devel
-BuildRequires:  hicolor-icon-theme
-BuildRequires:  libadwaita-devel
-BuildRequires:  libbz2-devel
-BuildRequires:  lzma-devel
-BuildRequires:  openssl-devel
-BuildRequires:  pkgconfig
-BuildRequires:  protobuf-devel
-BuildRequires:  rust
-BuildRequires:  update-desktop-files
+ExclusiveArch:  x86_64
 
 # External tools used at runtime to download, unpack and patch game data
 Requires:       bzip2
@@ -55,21 +42,22 @@ Requires:       curl
 Requires:       tar
 Requires:       unzip
 Requires:       xdelta3
+Requires:       xdg-utils
 
 %description
 A launcher for a specific anime game with telemetry disabled, auto-patching,
 Discord RPC integration and time tracking.
 
 %prep
-%autosetup -a1
+%setup -q -c -T
+cp -p %{SOURCE3} LICENSE
 
 %build
-%{cargo_build}
+# Prebuilt application repackaged from the official upstream release binary
 
 %install
-%{cargo_install}
-
-install -Dm0644 %{SOURCE3} %{buildroot}%{_datadir}/icons/hicolor/512x512/apps/anime-game-launcher.png
+install -Dm0755 %{SOURCE0} %{buildroot}%{_bindir}/anime-game-launcher
+install -Dm0644 %{SOURCE1} %{buildroot}%{_datadir}/icons/hicolor/512x512/apps/anime-game-launcher.png
 install -Dm0644 %{SOURCE2} %{buildroot}%{_datadir}/applications/%{name}.desktop
 
 %files
