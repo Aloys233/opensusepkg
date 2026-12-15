@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec 15 10:02:39 UTC 2026 - aloys <aloys23@proton.me>
+
+- Update to v2.41.1.
+- Intermediate releases since v2.40.0:
+  * v2.40.1: This releases reduces background disk I/O during active
+    sessions and long-running background commands.
+
+-------------------------------------------------------------------
 Sat Dec 12 05:50:39 UTC 2026 - aloys <aloys23@proton.me>
 
 - Update to v2.40.0:
