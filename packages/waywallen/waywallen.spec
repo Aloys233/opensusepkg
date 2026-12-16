@@ -29,7 +29,7 @@
 %global __requires_exclude_from ^/opt/waywallen/
 
 Name:           waywallen
-Version:        0.7.0
+Version:        0.7.1
 Release:        0
 Summary:        Dynamic wallpaper manager for Linux desktops
 License:        MIT

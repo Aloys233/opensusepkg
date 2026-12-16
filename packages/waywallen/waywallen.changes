@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Wed Dec 16 21:26:02 UTC 2026 - aloys <aloys23@proton.me>
+
+- Update to v0.7.1:
+  * Added:
+    - Choose between Memory saver, Balanced and High preview quality in
+      Settings.
+    - Set a frame rate limit for GIF previews from 10 to 60 FPS.
+  * Improved:
+    - Restore wallpapers at startup without waiting for the media scan
+      to finish.
+    - Reuse media information for unchanged files when a drive is
+      remounted.
+    - Reuse decoded frames and GPU textures when animated previews loop.
+    - Include the list of Conda packages used to build each AppImage in
+      the release assets.
+    - Correct the homepage link and add a source code link in software
+      centers. #490 by @sabriunal
+  * Translations:
+    - Restore the Brazilian Portuguese translation of the Vui interface.
+      #492 by @guilhermemcr1
+  * Fixed:
+    - Avoid downloading cached thumbnails again when Pixiv or other
+      sources require custom HTTP headers.
+
+-------------------------------------------------------------------
 Tue Dec 15 14:28:55 UTC 2026 - aloys <aloys23@proton.me>
 
 - Update to v0.7.0:
