@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Thu Dec 17 07:01:47 UTC 2026 - aloys <aloys23@proton.me>
+
+- Export WAYWALLEN_LAUNCHER="/usr/bin/waywallen" in the waywallen
+  wrapper script so generated XDG autostart entries launch via the
+  wrapper (preserving LD_LIBRARY_PATH for external plugin renderers
+  such as open-wallpaper-engine's owe-scene that link against
+  libwaywallen-bridge.so).
+- Drop obsolete Qt Quick environment variables from the wrapper
+  scripts (waywallen migrated to Vui in v0.7.0).
+
+-------------------------------------------------------------------
 Wed Dec 16 21:26:02 UTC 2026 - aloys <aloys23@proton.me>
 
 - Update to v0.7.1:

@@ -102,10 +102,8 @@ find %{buildroot}/opt/waywallen/usr/lib -maxdepth 1 -name '*.so*' -exec chmod 07
 cat > %{buildroot}%{_bindir}/waywallen <<'EOF'
 #!/bin/sh
 HERE="/opt/waywallen"
+export WAYWALLEN_LAUNCHER="/usr/bin/waywallen"
 export LD_LIBRARY_PATH="$HERE/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export QT_PLUGIN_PATH="$HERE/usr/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
-export QML2_IMPORT_PATH="$HERE/usr/qml${QML2_IMPORT_PATH:+:$QML2_IMPORT_PATH}"
-export QML_IMPORT_PATH="$QML2_IMPORT_PATH"
 exec "$HERE/usr/bin/waywallen" "$@"
 EOF
 chmod 0755 %{buildroot}%{_bindir}/waywallen
@@ -114,9 +112,6 @@ cat > %{buildroot}%{_bindir}/waywallen-switch <<'EOF'
 #!/bin/sh
 HERE="/opt/waywallen"
 export LD_LIBRARY_PATH="$HERE/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export QT_PLUGIN_PATH="$HERE/usr/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
-export QML2_IMPORT_PATH="$HERE/usr/qml${QML2_IMPORT_PATH:+:$QML2_IMPORT_PATH}"
-export QML_IMPORT_PATH="$QML2_IMPORT_PATH"
 exec "$HERE/usr/bin/waywallen-switch" "$@"
 EOF
 chmod 0755 %{buildroot}%{_bindir}/waywallen-switch
