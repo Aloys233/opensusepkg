@@ -22,7 +22,7 @@
 %global __strip /bin/true
 
 Name:           an-anime-game-launcher
-Version:        3.19.8
+Version:        3.19.9
 Release:        0
 Summary:        Anime game launcher with telemetry disabled and auto-patching
 License:        GPL-3.0-only

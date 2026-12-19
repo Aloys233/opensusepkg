@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Sat Dec 19 21:34:35 UTC 2026 - aloys <aloys23@proton.me>
+
+- Update to v3.19.9:
+  * What's changed?:
+    - Relevant pull request: #715
+  * Added:
+    - Added Bilibili environment setting
+  * Changed:
+    - Updated Vietnamese locale (by OHaiiBuzzle)
+    - Migrated to agl-locale translations system
+    - Updated fpsunlocker to support newer game version
+
+-------------------------------------------------------------------
 Sun Dec 13 00:00:00 UTC 2026 - aloys <aloys23@proton.me>
 
 - Initial package for an-anime-game-launcher v3.19.8 (repackaged from the
