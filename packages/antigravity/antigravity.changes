@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec 22 23:01:39 UTC 2026 - aloys <aloys23@proton.me>
+
+- Update to v2.43.0.
+
+-------------------------------------------------------------------
 Tue Dec 22 03:36:15 UTC 2026 - aloys <aloys23@proton.me>
 
 - Fix packaging for upstream binary rename in v2.42.0 (`antigravity`
