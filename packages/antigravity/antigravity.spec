@@ -38,6 +38,7 @@ Source0:        https://storage.googleapis.com/antigravity-public/antigravity-hu
 Source1:        antigravity.png
 
 ExclusiveArch:  x86_64
+Provides:       antigravity-app = %{version}
 
 # chrome-sandbox carries the setuid bit, so permissions must fix it up
 PreReq:         permissions
@@ -65,20 +66,21 @@ automate routine tasks with scheduled messages.
 %install
 mkdir -p %{buildroot}/opt/antigravity %{buildroot}%{_bindir}
 cp -a . %{buildroot}/opt/antigravity/
-ln -s /opt/antigravity/antigravity %{buildroot}%{_bindir}/antigravity
+ln -s /opt/antigravity/antigravity-app %{buildroot}%{_bindir}/antigravity
+ln -s /opt/antigravity/antigravity-app %{buildroot}%{_bindir}/antigravity-app
 # Chromium sandbox helper must be setuid root, as shipped in upstream deb/rpm
 chmod 4755 %{buildroot}/opt/antigravity/chrome-sandbox
 chmod 0755 %{buildroot}/opt/antigravity/*.so*
 
 install -Dm0644 %{SOURCE1} %{buildroot}%{_datadir}/icons/hicolor/512x512/apps/antigravity.png
 mkdir -p %{buildroot}%{_datadir}/applications
-cat > %{buildroot}%{_datadir}/applications/antigravity.desktop <<'EOF'
+cat > %{buildroot}%{_datadir}/applications/antigravity-app.desktop <<'EOF'
 [Desktop Entry]
 Type=Application
 Name=Antigravity
 GenericName=AI Development Environment
 Comment=Experience liftoff with the next-gen agent platform
-Exec=antigravity %F
+Exec=antigravity-app %F
 Icon=antigravity
 Terminal=false
 StartupNotify=true
@@ -97,7 +99,8 @@ EOF
 %license LICENSE.electron.txt LICENSES.chromium.html
 /opt/antigravity
 %{_bindir}/antigravity
-%{_datadir}/applications/antigravity.desktop
+%{_bindir}/antigravity-app
+%{_datadir}/applications/antigravity-app.desktop
 %dir %{_datadir}/icons/hicolor
 %dir %{_datadir}/icons/hicolor/512x512
 %dir %{_datadir}/icons/hicolor/512x512/apps

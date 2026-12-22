@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Tue Dec 22 03:36:15 UTC 2026 - aloys <aloys23@proton.me>
+
+- Fix packaging for upstream binary rename in v2.42.0 (`antigravity`
+  -> `antigravity-app`):
+  * Point `/usr/bin/antigravity` and `/usr/bin/antigravity-app`
+    symlinks to `/opt/antigravity/antigravity-app`.
+  * Rename desktop entry to `antigravity-app.desktop` to match
+    upstream `package.json` `desktopName`, and add `Provides:
+    antigravity-app`.
+
+-------------------------------------------------------------------
 Fri Dec 18 05:15:28 UTC 2026 - aloys <aloys23@proton.me>
 
 - Update to v2.42.0:
