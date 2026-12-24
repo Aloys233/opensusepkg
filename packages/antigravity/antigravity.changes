@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Thu Dec 24 05:58:34 UTC 2026 - aloys <aloys23@proton.me>
+
+- Update to v2.43.1:
+  * This release fixes an issue where returning signed-in users could
+    miss the Language menu under Settings > Appearance until signing out
+    and back in.
+
+-------------------------------------------------------------------
 Tue Dec 22 23:01:39 UTC 2026 - aloys <aloys23@proton.me>
 
 - Update to v2.43.0.

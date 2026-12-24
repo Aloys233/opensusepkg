@@ -16,7 +16,7 @@
 #
 
 # Upstream release ids: https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/releases
-%global build_id 5263520628080640
+%global build_id 4643048328658944
 
 # Prebuilt, signed Electron app: never strip or generate debuginfo from it.
 %global debug_package %{nil}
@@ -29,7 +29,7 @@
 %global __requires_exclude %{?__requires_exclude:%{__requires_exclude}|}^ld-linux.*\(GLIBC_PRIVATE\)|^libffmpeg\.so
 
 Name:           antigravity
-Version:        2.43.0
+Version:        2.43.1
 Release:        0
 Summary:        Experience liftoff with the next-gen agent platform
 License:        Proprietary
