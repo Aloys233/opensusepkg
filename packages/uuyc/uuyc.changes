@@ -1,0 +1,11 @@
+-------------------------------------------------------------------
+Thu Dec 24 12:41:17 UTC 2026 - aloys <aloys23@proton.me>
+
+- Initial package for NetEase UU Remote (uuyc) v4.50.0.7156-1
+  (repackaged from official upstream .deb archive):
+  * Install client, CLI, host supervisor service/socket, and helpers
+    under /opt/uuyc and /usr/lib/uuyc.
+  * Adapt CA certificate paths (/etc/ssl/ca-bundle.pem), Wayland Qt5
+    xcb fallback, GNOME Shell version detection via rpm, multi-size
+    hicolor PNG icons, and systemd-tmpfiles directory rules for
+    openSUSE.
