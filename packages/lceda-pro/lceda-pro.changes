@@ -1,0 +1,11 @@
+-------------------------------------------------------------------
+Fri Dec 25 11:57:00 UTC 2026 - aloys <aloys23@proton.me>
+
+- Initial package for LCEDA Pro (嘉立创EDA专业版) v4.1.128, repackaged
+  from the official upstream Linux x64 ZIP archive:
+  * Install Electron app under /opt/lceda-pro with standard openSUSE
+    setuid chrome-sandbox permissions and /usr/bin/lceda-pro symlink
+    preserving built-in CLI and MCP server modes.
+  * Install Wayland-matched jlceda-pro.desktop entry, multi-resolution
+    hicolor app/MIME icons, and shared-mime-info definitions for
+    .eprj/.eprj2/.eprj3/.epro/.epro2 project files.
