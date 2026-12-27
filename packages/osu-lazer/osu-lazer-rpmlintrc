@@ -1,0 +1,15 @@
+# Upstream ships a self-contained .NET AppImage payload under /opt/osu-lazer
+# with bundled native libraries (SDL2/SDL3, BASS, FFmpeg, CoreCLR, Realm) and
+# $ORIGIN RPATH/RUNPATH.
+addFilter("filelist-forbidden-opt")
+addFilter("dir-or-file-outside-snapshot")
+addFilter("binary-or-shlib-defines-rpath")
+addFilter("unstripped-binary-or-object")
+addFilter("no-%check-section")
+addFilter("missing-hash-section")
+addFilter("library-without-ldconfig-postin")
+addFilter("library-without-ldconfig-postun")
+addFilter("binary-or-shlib-calls-gethostbyname")
+addFilter("explicit-lib-dependency")
+addFilter("invalid-desktopfile")
+addFilter("files-duplicate")

@@ -1,0 +1,13 @@
+-------------------------------------------------------------------
+Sun Dec 27 15:15:00 UTC 2026 - aloys <aloys23@proton.me>
+
+- Initial package for osu!(lazer) v2026.1223.1, repackaged from the
+  official upstream AppImage:
+  * Install self-contained .NET payload under /opt/osu-lazer with
+    /usr/bin/osu! wrapper (OSU_EXTERNAL_UPDATE_PROVIDER=1) and
+    /usr/bin/osu-lazer convenience symlink.
+  * Install osu!.desktop entry, multi-resolution hicolor icons
+    (64x64 through 1024x1024), and shared-mime-info definitions for
+    .osz/.osk/.osu/.osb/.osr files.
+  * Upstream changelog:
+    https://osu.ppy.sh/home/changelog/lazer/2026.1223.1
