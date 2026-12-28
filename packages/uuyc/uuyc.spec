@@ -32,7 +32,7 @@
 %global __requires_exclude_from ^/opt/uuyc/
 
 Name:           uuyc
-Version:        4.50.0.7156
+Version:        4.53.0.8311
 Release:        0
 Summary:        NetEase UU Remote (网易UU远程) remote desktop client and host service
 License:        Proprietary
