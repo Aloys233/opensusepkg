@@ -1,0 +1,14 @@
+-------------------------------------------------------------------
+Wed Dec 30 02:24:18 UTC 2026 - aloys <aloys23@proton.me>
+
+- Initial package for AdsPower Global v8.12.17, repackaged from
+  the official upstream Linux x64 .deb release:
+  * Install Electron app under /opt/adspower-global with normalized
+    permissions, standard openSUSE setuid chrome-sandbox handling,
+    and /usr/bin/adspower_global + /usr/bin/adspower-global CLI
+    symlinks.
+  * Prune non-Linux-glibc-x64 prebuilt native addons (koffi and
+    sharp musl variants) to keep RPM dependencies clean.
+  * Install adspower_global.desktop (with Network;WebBrowser;
+    categories and x-scheme-handler/adsPowerGlobal handler) and
+    multi-resolution hicolor icons (16x16 through 1024x1024).

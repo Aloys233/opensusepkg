@@ -4,6 +4,11 @@ Automated openSUSE Build Service (OBS) packaging repository for `home:Aloys23`.
 
 ## Packages
 
+### `adspower-global`
+- OBS project: [`home:Aloys23/adspower-global`](https://build.opensuse.org/package/show/home:Aloys23/adspower-global)
+- Upstream source: official AdsPower Global download page (`https://www.adspower.net/download`), repackaged from the official Linux `x64` `.deb` archive
+- Targets (`x86_64`): `openSUSE_Tumbleweed`, `openSUSE_Slowroll`, `Leap 16.0`, `Leap 16.1`
+
 ### `antigravity`
 - OBS project: [`home:Aloys23/antigravity`](https://build.opensuse.org/package/show/home:Aloys23/antigravity)
 - Targets (`x86_64`): `openSUSE_Tumbleweed`, `openSUSE_Slowroll`, `Leap 16.0`, `Leap 16.1`
@@ -52,7 +57,7 @@ Install on openSUSE Tumbleweed:
 ```bash
 sudo zypper addrepo https://download.opensuse.org/repositories/home:Aloys23/openSUSE_Tumbleweed/home:Aloys23.repo
 sudo zypper refresh
-sudo zypper install an-anime-game-launcher antigravity lceda-pro mailx-desktop osu-lazer termius uuyc waywallen
+sudo zypper install adspower-global an-anime-game-launcher antigravity lceda-pro mailx-desktop osu-lazer termius uuyc waywallen
 ```
 > On KDE Plasma 6 and GNOME Shell, installing `waywallen` automatically pulls in `waywallen-kde` or `waywallen-gnome` via RPM `Supplements` (or install `waywallen-kde`, `waywallen-gnome`, `waywallen-layer-shell`, `waywallen-x11` individually).
 
@@ -60,6 +65,7 @@ For Slowroll / Leap 16.0 / Leap 16.1, replace `openSUSE_Tumbleweed` with `openSU
 
 ## Automation
 
+- **`.github/workflows/check-adspower-global.yml`**: Runs every 6 hours (and via manual dispatch) to check the official AdsPower Global download page (`https://www.adspower.net/download`), verify the `linux-x64` `.deb` archive is reachable, commit updated `adspower-global.spec` / `adspower-global.changes`, and trigger `sync-obs.yml`.
 - **`.github/workflows/check-an-anime-game-launcher.yml`**: Runs every 6 hours (and via manual dispatch) to check upstream An Anime Game Launcher GitHub releases (`https://api.github.com/repos/an-anime-team/an-anime-game-launcher/releases`), verify the prebuilt release binary exists, format release notes into `an-anime-game-launcher.changes`, commit updated `an-anime-game-launcher.spec` / `an-anime-game-launcher.changes`, and trigger `sync-obs.yml`.
 - **`.github/workflows/check-antigravity.yml`**: Runs every 6 hours (and via manual dispatch) to check upstream Antigravity releases, verify the `linux-x64` tarball exists, scrape release notes from the official changelog, commit updated `antigravity.spec` / `antigravity.changes`, and trigger `sync-obs.yml`.
 - **`.github/workflows/check-lceda-pro.yml`**: Runs every 6 hours (and via manual dispatch) to check the official LCEDA Pro client version history (`https://prodocs.lceda.cn/cn/faq/client-version/`), verify the `linux-x64` `.zip` archive is reachable, commit updated `lceda-pro.spec` / `lceda-pro.changes`, and trigger `sync-obs.yml`.
