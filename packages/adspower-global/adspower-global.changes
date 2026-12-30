@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Wed Dec 30 02:49:57 UTC 2026 - aloys <aloys23@proton.me>
+
+- Pin to v8.11.17 and fix browser startup crashes on openSUSE:
+  * Roll back from upstream v8.12.17 whose official Linux x64 .deb
+    shipped a truncated dist/static/browser/linux/chrome.zip inside
+    app.asar (missing ~120 MB and the ZIP central directory), and
+    add an embedded chrome.zip integrity assertion in %prep.
+  * Build a transparent libvips-cpp.so proxy (linking renamed
+    libvips-cpx.so via $ORIGIN) and retarget the 6 undefined
+    GLib/GObject symbols in sharp-linux-x64.node so they resolve
+    via sharp's bundled libvips instead of colliding with host
+    /lib64/libgobject-2.0.so.0 (fixing SIGSEGV in g_object_unref
+    when launching browser profiles on openSUSE).
+
+-------------------------------------------------------------------
 Wed Dec 30 02:24:18 UTC 2026 - aloys <aloys23@proton.me>
 
 - Initial package for AdsPower Global v8.12.17, repackaged from

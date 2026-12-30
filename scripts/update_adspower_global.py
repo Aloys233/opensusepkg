@@ -5,12 +5,18 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import io
+import json
 import os
 import pathlib
 import re
+import struct
+import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
+import zipfile
 
 DOWNLOAD_PAGE_URL = "https://www.adspower.net/download"
 DEB_LINK_RE = re.compile(
@@ -50,6 +56,73 @@ def url_exists(url: str, timeout: int = 20) -> bool:
         raise
 
 
+def verify_deb_embedded_browser(deb_url: str, timeout: int = 300) -> tuple[bool, str]:
+    """Download candidate .deb and verify app.asar's embedded chrome.zip is intact."""
+    with tempfile.TemporaryDirectory(prefix="adspower-verify-") as tmpdir:
+        tmp = pathlib.Path(tmpdir)
+        deb_path = tmp / "adspower.deb"
+        req = urllib.request.Request(deb_url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=timeout) as resp, deb_path.open("wb") as fh:
+            while chunk := resp.read(1024 * 1024):
+                fh.write(chunk)
+
+        subprocess.run(["ar", "x", str(deb_path)], cwd=tmp, check=True)
+        data_archives = list(tmp.glob("data.tar.*"))
+        if not data_archives:
+            return False, "missing data.tar.* inside .deb"
+
+        # Extract only app.asar to inspect embedded chrome.zip quickly
+        asar_rel = "./opt/AdsPower Global/resources/app.asar"
+        proc = subprocess.run(
+            ["tar", "-xf", str(data_archives[0]), asar_rel],
+            cwd=tmp,
+            capture_output=True,
+            text=True,
+        )
+        if proc.returncode != 0:
+            # Retry without leading "./" in case upstream tar strips it
+            asar_rel = "opt/AdsPower Global/resources/app.asar"
+            proc = subprocess.run(
+                ["tar", "-xf", str(data_archives[0]), asar_rel],
+                cwd=tmp,
+                capture_output=True,
+                text=True,
+            )
+            if proc.returncode != 0:
+                return False, f"failed to extract app.asar: {proc.stderr.strip()}"
+
+        asar_path = tmp / "opt/AdsPower Global/resources/app.asar"
+        if not asar_path.is_file():
+            return False, "app.asar not found after extraction"
+
+        try:
+            with asar_path.open("rb") as fh:
+                hdr = fh.read(16)
+                pickle_size = struct.unpack("<I", hdr[4:8])[0]
+                json_len = struct.unpack("<I", hdr[12:16])[0]
+                meta = json.loads(fh.read(json_len).decode("utf-8"))
+                base_off = 8 + pickle_size
+                entry = (
+                    meta["files"]["dist"]["files"]["static"]["files"]["browser"]
+                    ["files"]["linux"]["files"]["chrome.zip"]
+                )
+                off = base_off + int(entry["offset"])
+                size = int(entry["size"])
+                fh.seek(off + max(0, size - 65536))
+                tail = fh.read(min(size, 65536))
+                if b"PK\x05\x06" not in tail:
+                    return False, f"embedded chrome.zip ({size} bytes) is truncated (missing EOCD)"
+                fh.seek(off)
+                with zipfile.ZipFile(io.BytesIO(fh.read(size)), "r") as zf:
+                    names = set(zf.namelist())
+                    if "SunBrowser" not in names:
+                        return False, "embedded chrome.zip missing SunBrowser entry"
+        except (KeyError, ValueError, zipfile.BadZipFile, OSError) as exc:
+            return False, f"embedded chrome.zip validation error: {exc}"
+
+    return True, "ok"
+
+
 def read_current_spec(spec_path: pathlib.Path) -> tuple[str, str]:
     text = spec_path.read_text(encoding="utf-8")
     ver_match = re.search(r"^Version:\s*(\S+)\s*$", text, re.MULTILINE)
@@ -71,17 +144,28 @@ def extract_releases(page_html: str) -> list[tuple[str, str]]:
 def find_latest_available_release(
     releases: list[tuple[str, str]],
     current_version: str,
+    *,
+    skip_verify: bool = False,
 ) -> tuple[str, str] | None:
     cur_tuple = parse_version(current_version)
     for ver, deb_url in releases[:10]:
         if parse_version(ver) <= cur_tuple:
             return None
-        if url_exists(deb_url):
-            return ver, deb_url
-        print(
-            f"Skipping v{ver}: linux-x64 .deb archive not reachable yet ({deb_url}).",
-            file=sys.stderr,
-        )
+        if not url_exists(deb_url):
+            print(
+                f"Skipping v{ver}: linux-x64 .deb archive not reachable yet ({deb_url}).",
+                file=sys.stderr,
+            )
+            continue
+        if not skip_verify:
+            ok, reason = verify_deb_embedded_browser(deb_url)
+            if not ok:
+                print(
+                    f"Skipping v{ver}: {reason} ({deb_url}).",
+                    file=sys.stderr,
+                )
+                continue
+        return ver, deb_url
     return None
 
 
@@ -133,6 +217,11 @@ def main() -> int:
         default=None,
         help="Override current version (e.g. 8.9.23) for local dry-run testing",
     )
+    parser.add_argument(
+        "--skip-verify",
+        action="store_true",
+        help="Skip downloading and verifying the embedded chrome.zip inside candidate .deb",
+    )
     args = parser.parse_args()
 
     spec_path = args.pkg_dir / "adspower-global.spec"
@@ -147,11 +236,15 @@ def main() -> int:
     if not releases:
         raise RuntimeError(f"No AdsPower-Global linux-x64 .deb links found on {DOWNLOAD_PAGE_URL}")
 
-    latest = find_latest_available_release(releases, cur_version)
+    latest = find_latest_available_release(
+        releases,
+        cur_version,
+        skip_verify=args.skip_verify,
+    )
     if latest is None:
         print(
             f"adspower-global is already up to date at v{cur_version} "
-            f"(upstream: v{releases[0][0]})."
+            f"(latest upstream listed: v{releases[0][0]})."
         )
         write_github_output({"updated": "false", "version": cur_version})
         return 0
