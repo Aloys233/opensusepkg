@@ -1,0 +1,15 @@
+-------------------------------------------------------------------
+Wed Dec 30 01:31:57 UTC 2026 - aloys <aloys23@proton.me>
+
+- Initial package for MailX v0.9.15, repackaged from the official
+  upstream Linux x64 RPM release:
+  * Named mailx-desktop (Provides: mail-x) to avoid conflicting
+    with the system POSIX mailx command-line package.
+  * Install unmodified /usr/bin/mailx-desktop and colocated
+    /usr/bin/mailx-mcp sidecar binaries along with Apache-2.0
+    LICENSE and NOTICE.
+  * Install MailX.desktop (with Network;Email; categories and
+    mailto: handler) and normalized 32x32/128x128/256x256/512x512
+    hicolor icons.
+  * Upstream changelog:
+    https://github.com/GuqierMcl/MailX/releases/tag/v0.9.15

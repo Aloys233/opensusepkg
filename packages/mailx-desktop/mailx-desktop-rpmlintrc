@@ -1,0 +1,8 @@
+# Upstream ships unmodified prebuilt Rust/Tauri binaries (mailx-desktop and
+# mailx-mcp) linked with GNU hash only; per upstream TRADEMARKS.md, the
+# binaries are redistributed unmodified without stripping.
+addFilter("unstripped-binary-or-object")
+addFilter("no-%check-section")
+addFilter("missing-hash-section")
+addFilter("binary-or-shlib-calls-gethostbyname")
+addFilter("invalid-desktopfile")
