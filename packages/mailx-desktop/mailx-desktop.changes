@@ -1,4 +1,109 @@
 -------------------------------------------------------------------
+Thu Dec 31 07:11:51 UTC 2026 - aloys <aloys23@proton.me>
+
+- Update to v0.10.0:
+  * Feature:
+    - Expand the built-in AI assistant and MCP with incoming mail rule
+      tools (list, preview, create/edit, delete, and run rules, plus
+      natural-language AI rule drafting inside the Incoming rules editor
+      and "Ask AI to make a rule for this" in mail menus), folder
+      creation (mail_folder_create), message moving (mail_move with
+      60-second undo in the built-in assistant), and saving emails to
+      custom Local Folders (mail_save_to_local, never deleting
+      originals), along with rich reference cards and @ mention support
+      for rules, drafts, and contacts. (#938, #976)
+    - Add shared built-in AI assistant and MCP tools for listing and
+      managing reminders, snoozes, watch-for-reply follow-ups, and
+      extracted calendar/action items, with explicit confirmation cards
+      and one-click undo in built-in AI chat. (#963)
+    - Complete end-to-end encrypted sync coverage for personal
+      configuration (account order, Sent folder targets, special folder
+      overrides, folder preferences, sender aggregation rules,
+      autocomplete exclusions, sidebar customization, notification/badge
+      mute rules, and Now ambient preferences), split Contacts and
+      OpenPGP (including opt-in OpenPGP private key sync) into dedicated
+      top-level switches with a redesigned Settings → Sync & Backup
+      "Sync content" card, and restore 24-word recovery key sign-in and
+      reset flows across desktop onboarding, cloud setup, and password
+      dialogs with numbered grids and smart paste normalization. (#971,
+      #975)
+    - Support per-account "Download messages for offline reading"
+      overrides in Account settings (inheriting the global default
+      unless customized) along with an opt-in cross-device encrypted
+      sync toggle for offline cache windows. (#926)
+    - Add Google Antigravity as a built-in local MCP client preset under
+      Settings → External AI (MCP) for one-click configuration. (#966)
+    - Add a macOS-only "Window translucency" toggle under Settings →
+      Appearance → Colors (enabled by default) to disable sidebar and
+      titlebar vibrancy for a solid theme background across main and
+      standalone composer windows. (#953)
+    - Upgrade "Fold quoted text in replies" under Settings → Mail →
+      Receiving → Reading to a three-way option (Always, Conversations
+      only, or Never), and expand quote-folding detection to cover
+      Traditional Chinese headers, space-padded Chinese labels, and more
+      client quote formats (such as Foxmail, Alimail, Feishu/Lark,
+      NetEase MailMaster, Zoho, and Outlook Mobile). (#952)
+    - Turn the account scope subtitle in Inbox, Sent, Unread, Starred,
+      Archive, Reminders & Follow-ups, Set aside, Drafts, Outbox, and
+      Blocked list headers into a compact dropdown switcher when
+      multiple remote accounts are available. (#951)
+    - *(Self-hosted Server)* Support saving email attachments directly
+      to configured server or mounted NAS directories in the background
+      (with multi-directory targets, hard-link/copy modes, and
+      task/migration management under Settings → Server → Attachment
+      export), add active session management, 90-day login history, and
+      in-app new-login alerts under Settings → Account & Security, and
+      add an offline mailx-server init-owner CLI command for
+      pre-provisioning single-owner instances before exposing ports.
+      (#908, #920, #928)
+  * Optimization:
+    - Overhaul the virtualized email list rendering hot path (memoized
+      message rows, stabilized measurement and callbacks, scroll-time
+      hover suppression, debounced verification-code lookups, and cached
+      date formatters) to eliminate scrolling jank and redundant row
+      renders on large mailboxes. (#956)
+    - Separate the Inbox view switcher into a dedicated status pill
+      beside a static Inbox title, replace the wide filter bar with a
+      compact filter icon button and dismissible active filter chips,
+      and automatically open or preview the latest message in the
+      reading pane when clicking a sender or category group row in split
+      view. (#945)
+    - Reuse logged-in IMAP sync connections across rounds (via UNSELECT
+      for up to 4 minutes where supported), coordinate account-wide
+      exponential login backoff when a server rate-limits sign-ins
+      (yielding immediately on connection-limit errors), distinguish
+      transient login disconnects and rate limits (serverBusy) from
+      permanent protocol or authentication failures, and record
+      structured login diagnostics. (#962, #967, #968)
+  * Fixed:
+    - Fix binary attachments (such as PDFs) sent without a Content-Type
+      or mislabelled as text/* displaying inflated sizes and saving as
+      corrupted or blank files, automatically rebuilding previously
+      cached emails on demand. (#939)
+    - Prevent a single failing or antivirus-blocked historical email
+      from stalling the entire offline download queue (adding Windows
+      transient file-lock retries and parser panic isolation), and add a
+      manual Retry button for paused offline tasks in the titlebar sync
+      popover. (#935)
+    - Automatically reopen completed IMAP history backfill when a mail
+      provider (such as 163 or QQ Mail) later exposes older mail beyond
+      its initial 30-day webmail limit without changing UIDVALIDITY, and
+      close intermediate history gaps when expanding the sync window.
+      (#933)
+    - Fix open email context menus reappearing unexpectedly after
+      exiting multi-select mode or switching mailboxes and filters.
+      (#929)
+    - Fix local-only read/unread changes in POP3 or Local Folders
+      mistakenly showing the "Star saved on this device only" notice.
+      (#927)
+  * Changed:
+    - Enable "Show unread count in the menu bar" by default on macOS for
+      new setups (existing preferences where it was explicitly turned
+      off remain unchanged). (#932)
+  * Upstream changelog:
+    https://github.com/GuqierMcl/MailX/releases/tag/v0.10.0
+
+-------------------------------------------------------------------
 Wed Dec 30 01:31:57 UTC 2026 - aloys <aloys23@proton.me>
 
 - Initial package for MailX v0.9.15, repackaged from the official

@@ -23,7 +23,7 @@
 %global __strip /bin/true
 
 Name:           mailx-desktop
-Version:        0.9.15
+Version:        0.10.0
 Release:        0
 Summary:        Local-first, AI-native desktop email client
 License:        Apache-2.0
