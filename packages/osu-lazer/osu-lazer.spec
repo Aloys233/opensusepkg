@@ -30,7 +30,7 @@
 %global __requires_exclude_from ^/opt/osu-lazer/
 
 Name:           osu-lazer
-Version:        2026.1223.1
+Version:        2026.1231.0
 Release:        0
 Summary:        Free-to-win rhythm game (osu!lazer)
 License:        MIT AND CC-BY-NC-4.0 AND SUSE-NonFree
