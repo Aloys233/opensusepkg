@@ -1,4 +1,75 @@
 -------------------------------------------------------------------
+Sat Jan  2 18:41:17 UTC 2027 - aloys <aloys23@proton.me>
+
+- Update to v0.10.1:
+  * Feature:
+    - Add Traditional Chinese (zh-TW) and Japanese (ja) interface
+      localizations across all UI screens, notifications, print layouts,
+      AI prompts, desktop tray menus, and language pickers, paired with
+      native per-locale CJK font stacks. (#1034)
+    - Clicking an account name in the left sidebar now expands and opens
+      that account's Inbox (clicking again when already in its Inbox
+      collapses it, while the left arrow toggles expand/collapse only),
+      and both accounts and each account's local Archived item can now
+      be reordered directly via drag-and-drop in the sidebar with full
+      persistence and end-to-end encrypted sync. (#1037)
+    - Upgrade local and remote MCP & AI tools with trusted link
+      extraction and opt-in paginated sanitized HTML reading
+      (mcp.readHtml), cache-only batch reading (mail_read_batch),
+      Markdown (bodyMarkdown) and controlled rich-HTML (richHtml) draft
+      authoring, atomic draft_reply recipient/subject overrides,
+      transparent idle bridge reconnect, configurable desktop connection
+      limits (4–64), 60-second MCP undo (mail_undo), per-account MCP
+      exclusion controls, and a privacy-safe in-memory "Recent activity"
+      log under Settings → MCP. (#1027, #1036)
+    - Support indenting and outdenting paragraphs, headings, lists, and
+      code blocks in the composer body using Tab / Shift+Tab while
+      keeping native Tab navigation in table cells, headers, and
+      template/signature editors. (#995)
+  * Optimization:
+    - Pause background ambient animations on the Now page (as well as
+      onboarding and web setup) after 30 seconds of inactivity to reduce
+      idle CPU usage, resuming smoothly on input or window focus. (#996)
+    - Remove static editor and development-mock leaks from the initial
+      frontend bundle and split stable vendor chunks to shrink initial
+      JavaScript load and improve cross-version caching. (#1011)
+  * Fixed:
+    - Harden end-to-end encrypted sync across all 7 cloud providers
+      (WebDAV, S3, GitHub Gist, Gitee, Gitea/Forgejo, GitLab, CNB) with
+      keep-alive pooling, unified rate-limit backoff, CAS retries for
+      passphrase resets and cloud secret clearing, cross-version
+      compatibility with earlier desktop and mobile clients (preserving
+      unknown fields and future AI credentials), fail-closed
+      pre-validation before mutating local data, and cleaner OAuth
+      attention and cache refreshes. (#1029)
+    - Fix Windows TSF inline-preedit Chinese IMEs (such as Rime /
+      Weasel) prematurely committing and duplicating composing text when
+      pressing Backspace in the composer, template, or signature
+      editors. (#1023)
+    - Decode RFC 2047 encoded words placed immediately after plain text
+      without a space in sender/recipient display names and attachment
+      filenames (restoring missing file extensions when saving
+      attachments, and automatically repairing cached emails). (#992,
+      #994)
+    - Fix clicking Open or Copy attachment on local-only Sent copies
+      failing with a local storage error. (#1022)
+    - Complete multi-step responsive email body scaling within a single
+      measurement pass so narrow windows no longer trigger continuous
+      body flickering loops. (#1016)
+    - Smooth out background energy-saving window release timing with
+      cancellation on quick reopen, add window_release diagnostics, and
+      add a Linux "Graphics compatibility mode" toggle under Settings →
+      General for Wayland/Mesa environments encountering WebKit crashes
+      on window close. (#1007)
+    - Limit Settings and Account panel GPU layer hints to Windows and
+      fix hidden screen-reader text overflow so the Settings right pane
+      stays aligned and remains switchable if a single pane fails, and
+      retain the Settings search query and results list after clicking a
+      result. (#1000, #1002)
+  * Upstream changelog:
+    https://github.com/GuqierMcl/MailX/releases/tag/v0.10.1
+
+-------------------------------------------------------------------
 Thu Dec 31 07:11:51 UTC 2026 - aloys <aloys23@proton.me>
 
 - Update to v0.10.0:
